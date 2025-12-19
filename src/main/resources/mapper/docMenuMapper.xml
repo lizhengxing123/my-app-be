@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lzx.mapper.DocMenuMapper">
+    <!-- 根据父级ID查询子菜单（按sort_num升序） -->
+    <select id="selectByParentId" resultType="com.lzx.entity.DocMenu">
+        SELECT * FROM doc_menu
+        WHERE parent_id = #{parentId}
+        ORDER BY sort_num
+    </select>
+
+    <!-- 根据层级查询菜单（按sort_num升序） -->
+    <select id="selectByLevel" resultType="com.lzx.entity.DocMenu">
+        SELECT * FROM doc_menu
+        WHERE level = #{level}
+        ORDER BY sort_num
+    </select>
+</mapper>
